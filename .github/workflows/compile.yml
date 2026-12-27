@@ -45,7 +45,7 @@ jobs:
             ultrasonic/ultrasonic_lcd1602_hd44780_beep.ino \
             ultrasonic/ultrasonic_serial_simple.ino; do
             name=$(basename "$sketch" .ino)
-            dir="/tmp/compile_$name"
+            dir="/tmp/compile/$name"
             mkdir -p "$dir"
             cp "$sketch" "$dir/$name.ino"
             arduino-cli compile --fqbn arduino:avr:leonardo "$dir"
