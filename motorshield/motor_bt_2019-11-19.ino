@@ -92,7 +92,7 @@ void loop() {
       }
       myservo.write(90);
     }
-    if(BTinput == 'E') spd = 255; // triange - B - FAST
+    if(BTinput == 'E') spd = 255; // triangle - B - FAST
     if(BTinput == 'F') {          // circle  - Y - SELECT
       // what is my mode? Beep 1 for remote 2 for autonomus and 3 for autonomus with ultrasonic beep
       digitalWrite(BUZZER_PIN, HIGH);  
@@ -100,7 +100,8 @@ void loop() {
       digitalWrite(BUZZER_PIN, LOW);
       delay(50);
       digitalWrite(BUZZER_PIN, HIGH);
-      delay(50); 
+      delay(50);
+      digitalWrite(BUZZER_PIN, LOW);
     }
     if(BTinput == 'G') spd = 0;   // cross   - X - STOP
     analogWrite(E1, spd);

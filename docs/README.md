@@ -167,8 +167,8 @@ Apart from these materials for 1.046.500 VND or 45 USD we need some time to asse
 ## Building steps
 
 * Assemble the robot
-* Connect the motors to M1 and M4 on the L293D shield
-* Connect the bluetooth module pin TXD to pin 8 of the motorshield
+* Connect the motors to `MOTORA` and `MOTORB` on the L298P shield
+* Connect the Bluetooth module (`AT-09`/`HM-10`) to the shield's Bluetooth header (pins 0/1, `Serial1`)
 
 ## Remote
 
@@ -214,7 +214,7 @@ how to control with 10 keys
 | 7   |         | Ultrasonic trigger |                      |
 | 8   |         |   Ultrasonic echo  |                      |
 | 9~  |         |  Servo ultrasonic  |                      |
-| 10~ |         |         E1         | enable Moter 1 (PWM) |
+| 10~ |         |         E1         | enable Motor 1 (PWM) |
 | 11~ |         |         E2         | enable Motor 2 (PWM) |
 | 12  |         |         M1         |   forward/backward   |
 | 13  |   LED   |         M2         |   forward/backward   |
@@ -227,7 +227,7 @@ how to control with 10 keys
 
 ### Issues
 
-After some time of use almost all of the boards no longer support PWM for pin 11 on the motor shield. Any value below 255 is interpreted as a low and the motor is shut off. Not very usefull for a motor project. Same is true for pin 1. Even though a voltage divider with 1kΩ/2kΩ is reducing the output voltage of the Arduino to 3.3 V several boards don't submit any signal. The bluetooth module can therefore only receive information, but not send them back.
+After some time of use almost all of the boards no longer support PWM for pin 11 on the motor shield. Any value below 255 is interpreted as a low and the motor is shut off. Not very useful for a motor project. Same is true for pin 1. Even though a voltage divider with 1kΩ/2kΩ is reducing the output voltage of the Arduino to 3.3 V several boards don't submit any signal. The bluetooth module can therefore only receive information, but not send them back.
 
 ### 1602 display over I2C
 
@@ -240,7 +240,7 @@ For optic feedback on the selected mode and current status we added a display wi
 - 2026-10-26 After more than 8 years this project continues at the Marie Curie School in Saigon with their [STEM Project](https://github.com/marie-curie-stem). We get a few students to contribute.
 - 2019-12-17 [T300](https://kreier.github.io/T300) this robot with 4 wheels, robot arm, ultrasonic distance sensor is the enhanced asa robot. Winner of the first AISVN robot competition [ROBOT 2019](https://sites.google.com/ais.edu.vn/robot2019).
 - 2019-11-04 [asa](https://github.com/kreier/asa) robot from first ASA period 2019/2020, evolved to T300 in the second period. After 9 sessions 60% of the students successfully finished their remote controlled robot.
-- 2019-04-08 [T200](https://github.com/kreier/T200) updated 2-wheel robot, controlled by an ESP32 over BLE and the software []() reverse engineered for our purpose.
+- 2019-04-08 [T200](https://github.com/kreier/T200) updated 2-wheel robot, controlled by an ESP32 over BLE with reverse-engineered software for our purpose.
 - 2019-03-26 [T80](https://github.com/kreier/T80) simplified version for Viet for the [Sciencefair 2019](https://sites.google.com/ais.edu.vn/sciencefair2019/grade-9) Design project. Has a L298N motor driver and HC-05 bluetooth module. Power supply was upgraded to LiIon because the 4 AA batteries provided not enough voltage for the bluetooth module once the motors where started. 
 - 2018-10-25 [T110](https://github.com/kreier/T110) updated robot with Bluetooth 4.0 remote to be used by iOS devices.
 - 2018-10-09 [T100](https://github.com/kreier/T100) first robot with Bluetooth remote control, 2 wheels, L293D motorshield.
@@ -271,7 +271,7 @@ All in all some 550.000₫ are already spend on these simple materials. Further 
 
 ### Future updates
 
-The above program consumes 91% of the available RAM of the Arduino Leonardo. For future projects we need more. Some contenstants:
+The original program consumed 91% of the available RAM of the Arduino Leonardo. For future projects we need more. Some contestants:
 
 |        Model       | RAM instructions |  RAM data |         Flash |    Clock | Pins |
 |:------------------:|-----------------:|:---------:|--------------:|---------:|:----:|
@@ -297,44 +297,17 @@ how to control with 10 keys
 - 'X' button X
 - 'Q' sQuare
 
-## Pin assignment
-
-| pin | general |      used for      |          note         |
-|:---:|:-------:|:------------------:|:---------------------:|
-| 0   |    RX   |    Bluetooth RX    |                       |
-| 1   |    TX   |    Bluetooth TX    |   5V level, not 3.3!  |
-| 2   |         | Ultrasonic trigger |                       |
-| 3~  |         |   Ultrasonic echo  |                       |
-| 4   |         |       buzzer       |   acoustic feedback   |
-| 5~  |         |                    |                       |
-| 6~  |         |                    |                       |
-| 7   |         |                    |                       |
-| 8   |         |                    |                       |
-| 9~  |         |  Servo ultrasonic  |                       |
-| 10~ |         |         E1         |  enable Moter 1 (PWM) |
-| 11~ |         |         E2         |  enable Motor 2 (PWM) |
-| 12  |         |         M1         |    forward/backward   |
-| 13  |   LED   |         M2         |    forward/backward   |
-| A0  |         | Servo left-right   | Robotarm 5-175        |
-| A1  |         | Servo up-down      | Robotarm 45-120       |
-| A2  |         | Servo forward-back | Robotarm 65-140       |
-| A3  |         | Servo open-close   | Robotarm 90-125       |
-| A4  |         |                    |                       |
-| A5  |         |                    |                       |
-| SDA | I2C     | Display 1602       | optic feedback        |
-| SCL | I2C     | MPU6050            | gyroscope orientation |
-
 ## Remote control software
 
 - iOS: BitBlue
-- Android and PC: Chrome and this browser page: (https://kreier.github.io/remote) 
+- Android and PC: Chrome and this browser page: https://kreier.github.io/remote
 
 ## Menu (select, confirmed by number of beeps from buzzer)
 
 1. General driving
-2. Ultrasonic distance with acoustic feedback
-3. Autonomuous driving (start triangle, stop x)
-4. Control robot arm
+2. Control robot arm
+3. Ultrasonic distance with acoustic feedback
+4. Autonomous driving (stop with X)
 
 ## History - gallery
 

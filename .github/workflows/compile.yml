@@ -1,0 +1,49 @@
+name: Compile Arduino sketches
+
+on:
+  push:
+    branches:
+      - master
+      - main
+  pull_request:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Arduino CLI
+        uses: arduino/setup-arduino-cli@v2
+
+      - name: Install AVR core and libraries
+        run: |
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr
+          arduino-cli lib install "NewPing" "Servo" "hd44780"
+
+      - name: Compile main sketch (latest.ino)
+        run: |
+          mkdir -p /tmp/t300_latest
+          cp latest.ino /tmp/t300_latest/t300_latest.ino
+          arduino-cli compile --fqbn arduino:avr:leonardo /tmp/t300_latest
+
+      - name: Compile helper sketches
+        run: |
+          for sketch in \
+            1602_I2C/hello_world.ino \
+            bluetooth/bluetooth_test2.ino \
+            bluetooth/bluetooth_to_serial.ino \
+            motorshield/motor_bt_2019-11-19.ino \
+            motorshield/test_simple1.ino \
+            motorshield/test_simple2.ino \
+            robotarm/Sweep6.ino \
+            ultrasonic/ultrasonic_lcd1602_hd44780_beep.ino \
+            ultrasonic/ultrasonic_serial_simple.ino; do
+            name=$(basename "$sketch" .ino)
+            dir="/tmp/compile_$name"
+            mkdir -p "$dir"
+            cp "$sketch" "$dir/$name.ino"
+            arduino-cli compile --fqbn arduino:avr:leonardo "$dir"
+          done

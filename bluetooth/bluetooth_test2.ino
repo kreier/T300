@@ -1,10 +1,12 @@
 #define LED_PIN 13
  
 char BTinput = '0';
-byte speed = 200;
+int speed = 200;
 
 void setup() {
-  Serial1.begin(9600);   // derial port Arduino Leonardo pin 0 and 1
+  pinMode(LED_PIN, OUTPUT);
+  Serial.begin(57600);   // USB serial monitor
+  Serial1.begin(9600);   // serial port Arduino Leonardo pin 0 and 1
 }
  
 void loop() {
@@ -34,8 +36,7 @@ void loop() {
     {
       speed = 255;
     }
-    if( speed > 255 ) speed = 255;
-    Serial1.print( BTinput );
-    Serial1.print("asdfghjkasdf");
+    speed = constrain(speed, 0, 255);
+    Serial1.print(BTinput);
   }
 }

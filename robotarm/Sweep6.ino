@@ -1,174 +1,97 @@
 #include <Servo.h>
 
-#define MIN1 5  // left and right
+#define PIN_BUZZER 4
+#define MIN1 5   // left and right
 #define MAX1 175
-#define MIN2 45 // up and down
+#define MIN2 45  // up and down
 #define MAX2 120
-#define MIN3 65 // forward and back
+#define MIN3 65  // forward and back
 #define MAX3 140
-#define MIN4 90 // open and close
+#define MIN4 90  // open and close
 #define MAX4 125
 
-Servo serv1;  // left and right  45 to 135 
-Servo serv2;  // up and down     80 to 100
-Servo serv3;  // forward and back 80 to 100
-Servo serv4;  // open and close  80 to 100
-Servo serv5;
-// twelve servo objects can be created on most boards
+Servo serv1;  // left and right   5 to 175
+Servo serv2;  // up and down     45 to 120
+Servo serv3;  // forward and back 65 to 140
+Servo serv4;  // open and close  90 to 125
+Servo serv5;  // ultrasonic sensor
 
-int pos1 = 90;    // variable to store the servo position
-int pos2 = 90;
-int pos3 = 90;
-int pos4 = 90;
+int pos1 = 90;
+int pos2 = MIN2;
+int pos3 = MIN3;
+int pos4 = MIN4;
+
+void moveServo(Servo& s, int& current, int target) {
+  int step = (target >= current) ? 1 : -1;
+  for (; current != target; current += step) {
+    s.write(current);
+    delay(15);
+  }
+  s.write(target);
+}
 
 void setup() {
-  pinMode(4, OUTPUT);
-  serv1.attach(A0);  // attaches the servo on pin 9 to the servo object
+  pinMode(PIN_BUZZER, OUTPUT);
+  serv1.attach(A0);  // attaches servo 1 on pin A0
   serv2.attach(A1);
   serv3.attach(A2);
   serv4.attach(A3);
   serv5.attach(9);
-  serv1.write(90);
-  serv2.write(MIN2);
-  serv3.write(MIN3);
-  serv4.write(MIN4);
+  serv1.write(pos1);
+  serv2.write(pos2);
+  serv3.write(pos3);
+  serv4.write(pos4);
   serv5.write(90);
-  digitalWrite(4, HIGH);
+  digitalWrite(PIN_BUZZER, HIGH);
   delay(100);
-  digitalWrite(4, LOW);
+  digitalWrite(PIN_BUZZER, LOW);
   delay(100);
-  digitalWrite(4, HIGH);
+  digitalWrite(PIN_BUZZER, HIGH);
   delay(100);
-  digitalWrite(4, LOW);
+  digitalWrite(PIN_BUZZER, LOW);
 }
 
 void loop() {
-  for (pos1 = 90; pos1 <= MAX1; pos1 += 1) { // turn left
-    serv1.write(pos1);
-    delay(15);
-  }
-  for (pos1 = MAX1; pos1 >= MIN1; pos1 -= 1) { // all the way back to right
-    serv1.write(pos1);
-    delay(15);
-  }
-  for (pos1 = MIN1; pos1 <= 90; pos1 += 1) { // back to center
-    // in steps of 1 degree
-    serv1.write(pos1); 
-    delay(15); 
-  }
-  for (pos2 = MIN2; pos2 <= MAX2; pos2 += 1) { // up 
-    serv2.write(pos2);
-    delay(15);
-  }
-  for (pos2 = MAX2; pos2 >= MIN2; pos2 -= 1) { // down
-    serv2.write(pos2);
-    delay(15);
-  }
-  for (pos3 = MIN3; pos3 <= MAX3; pos3 += 1) { // forward 
-    serv3.write(pos3);
-    delay(15);
-  }
-  for (pos3 = MAX3; pos3 >= MIN3; pos3 -= 1) { // back
-    serv3.write(pos3);
-    delay(15);
-  }
-  for (pos4 = MIN4; pos4 <= MAX4; pos4 += 1) { // close
-    serv4.write(pos4);
-    delay(15);
-  }
-  for (pos4 = MAX4; pos4 >= MIN4; pos4 -= 1) { // open
-    serv4.write(pos4);
-    delay(15);
-  }
-  // lets go ------------------------------------------------------
-  for (pos2 = MIN2; pos2 <= MAX2; pos2 += 1) { // up 
-    serv2.write(pos2);
-    delay(15);
-  }
-  for (pos3 = MIN3; pos3 <= MAX3; pos3 += 1) { // forward 
-    serv3.write(pos3);
-    delay(15);
-  }
-  for (pos4 = MIN4; pos4 <= MAX4; pos4 += 1) { // close
-    serv4.write(pos4);
-    delay(15);
-  }
-  for (pos2 = MAX2; pos2 >= MIN2; pos2 -= 1) { // down
-    serv2.write(pos2);
-    delay(15);
-  }
-  for (pos3 = MAX3; pos3 >= MIN3; pos3 -= 1) { // back
-    serv3.write(pos3);
-    delay(15);
-  }
-  for (pos4 = MAX4; pos4 >= MIN4; pos4 -= 1) { // open
-    serv4.write(pos4);
-    delay(15);
-  }
-  // lets go ------------------------------------------------------ left!
-  for (pos1 = 90; pos1 <= MAX1; pos1 += 1) { // turn left
-    serv1.write(pos1);
-    delay(15);
-  }
-  for (pos2 = MIN2; pos2 <= MAX2; pos2 += 1) { // up 
-    serv2.write(pos2);
-    delay(15);
-  }
-  for (pos3 = MIN3; pos3 <= MAX3; pos3 += 1) { // forward 
-    serv3.write(pos3);
-    delay(15);
-  }
-  for (pos4 = MIN4; pos4 <= MAX4; pos4 += 1) { // close
-    serv4.write(pos4);
-    delay(15);
-  }
-  for (pos3 = MAX3; pos3 >= MIN3; pos3 -= 1) { // back
-    serv3.write(pos3);
-    delay(15);
-  }
-  for (pos2 = MAX2; pos2 >= MIN2; pos2 -= 1) { // down
-    serv2.write(pos2);
-    delay(15);
-  }
-  for (pos4 = MAX4; pos4 >= MIN4; pos4 -= 1) { // open
-    serv4.write(pos4);
-    delay(15);
-  }
-  for (pos1 = MAX1; pos1 >= MIN1; pos1 -= 1) { // all the way back to right
-    serv1.write(pos1);
-    delay(15);
-  }
-  for (pos2 = MIN2; pos2 <= MAX2; pos2 += 1) { // up 
-    serv2.write(pos2);
-    delay(15);
-  }
-  for (pos3 = MIN3; pos3 <= MAX3; pos3 += 1) { // forward 
-    serv3.write(pos3);
-    delay(15);
-  }
-  for (pos4 = MIN4; pos4 <= MAX4; pos4 += 1) { // close
-    serv4.write(pos4);
-    delay(15);
-  }
-  for (pos3 = MAX3; pos3 >= MIN3; pos3 -= 1) { // back
-    serv3.write(pos3);
-    delay(15);
-  }
-  for (pos2 = MAX2; pos2 >= MIN2; pos2 -= 1) { // down
-    serv2.write(pos2);
-    delay(15);
-  }
-  for (pos4 = MAX4; pos4 >= MIN4; pos4 -= 1) { // open
-    serv4.write(pos4);
-    delay(15);
-  }
-  for (pos1 = MIN1; pos1 <= 90; pos1 += 1) { // back to center
-    // in steps of 1 degree
-    serv1.write(pos1); 
-    delay(15); 
-  }
+  moveServo(serv1, pos1, MAX1); // turn left
+  moveServo(serv1, pos1, MIN1); // all the way back to right
+  moveServo(serv1, pos1, 90);   // back to center
+
+  moveServo(serv2, pos2, MAX2); // up
+  moveServo(serv2, pos2, MIN2); // down
+  moveServo(serv3, pos3, MAX3); // forward
+  moveServo(serv3, pos3, MIN3); // back
+  moveServo(serv4, pos4, MAX4); // close
+  moveServo(serv4, pos4, MIN4); // open
+
+  // center sequence
+  moveServo(serv2, pos2, MAX2);
+  moveServo(serv3, pos3, MAX3);
+  moveServo(serv4, pos4, MAX4);
+  moveServo(serv2, pos2, MIN2);
+  moveServo(serv3, pos3, MIN3);
+  moveServo(serv4, pos4, MIN4);
+
+  // left sequence
+  moveServo(serv1, pos1, MAX1);
+  moveServo(serv2, pos2, MAX2);
+  moveServo(serv3, pos3, MAX3);
+  moveServo(serv4, pos4, MAX4);
+  moveServo(serv3, pos3, MIN3);
+  moveServo(serv2, pos2, MIN2);
+  moveServo(serv4, pos4, MIN4);
+
+  // right sequence
+  moveServo(serv1, pos1, MIN1);
+  moveServo(serv2, pos2, MAX2);
+  moveServo(serv3, pos3, MAX3);
+  moveServo(serv4, pos4, MAX4);
+  moveServo(serv3, pos3, MIN3);
+  moveServo(serv2, pos2, MIN2);
+  moveServo(serv4, pos4, MIN4);
+
+  moveServo(serv1, pos1, 90);
   delay(1000);
-  digitalWrite(4, HIGH);
+  digitalWrite(PIN_BUZZER, HIGH);
   delay(100);
-  digitalWrite(4, LOW);
+  digitalWrite(PIN_BUZZER, LOW);
 }

@@ -16,9 +16,11 @@ We have a servo connected to pin 9 and mounted an ultrasonic distance sensor on 
 #define  MAX_DISTANCE  70 // Maximum distance we want to ping for (in centimeters).
                           // Maximum sensor distance is rated at 400-500cm.
 #define  RELAXTIME    200 // milliseconds between ultrasonic distance checks
+#define  MIN_RELAX     50 // fastest ping interval when close to an obstacle
 
 int DistanceCm;
 unsigned long zeit;
+unsigned long interval = RELAXTIME;
 
 NewPing sonar(PIN_TRIGGER, PIN_ECHO, MAX_DISTANCE);
 
@@ -33,7 +35,10 @@ void distance() {
   lcd.print(" cm  ");
   if(DistanceCm < 20) {
     beep(1);
-    zeit -= (RELAXTIME - DistanceCm * 19);
+    unsigned long scaled = (unsigned long)DistanceCm * 10UL;
+    interval = (scaled > MIN_RELAX) ? scaled : MIN_RELAX;
+  } else {
+    interval = RELAXTIME;
   }
 }
 
@@ -60,7 +65,7 @@ void setup()
 
 void loop()
 {
-  if(millis() > zeit + RELAXTIME) { // no delay function - not blocking the robot
+  if(millis() - zeit >= interval) { // no delay function - not blocking the robot
     zeit = millis();
     distance();
   }
